@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Universito</title>
+<meta name="description" content="Un juguete para explorar el universo con el dedo: estrellas, supernovas, galaxias, planetas y agujeros negros.">
+<meta name="claude:search" content="A touch toy in Spanish for young children to explore space: grow a star, set off a supernova, spin a galaxy, turn the eight planets and drop stars into a black hole. Dark, full-screen drawn space scenes with real space photos and a grown-ups' panel with Wikipedia links.">
+<meta name="theme-color" content="#05060f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icono-galaxia.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cielo" aria-hidden="true"></canvas>
+<canvas id="chispas" aria-hidden="true"></canvas>
+
+<main id="inicio">
+  <h1>Universito</h1>
+  <nav id="mundos" aria-label="Elegí qué explorar"></nav>
+</main>
+
+<main id="escena" hidden>
+  <div id="pista" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M25 31V11a5 5 0 0 1 10 0v16l13 3c4 1 6 4 5 8l-2 12c-1 5-4 8-9 8H31c-4 0-6-1-9-5L11 40c-2-3 2-8 6-5z"/></svg></div>
+  <div id="letrero" aria-live="polite"><h2 id="palabra"></h2><p id="frase"></p></div>
+  <div id="fila" role="group" aria-label="Planetas"></div>
+</main>
+
+<button id="volver" class="redondo" aria-label="Volver al inicio" hidden><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M6 10v9h12v-9"/></svg></button>
+<button id="ver-foto" class="redondo" aria-label="Ver una foto real" hidden><svg viewBox="0 0 24 24"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg></button>
+<button id="adultos" class="redondo" aria-label="Para adultos: mantener tres segundos"><svg viewBox="0 0 48 48"><circle class="aro" cx="24" cy="24" r="21" pathLength="1"/><circle class="punto" cx="24" cy="15" r="2"/><path d="M24 22v12"/></svg></button>
+
+<button id="foto" hidden><img alt=""><span></span></button>
+
+<section id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-titulo" hidden>
+  <div>
+    <h2 id="panel-titulo"></h2>
+    <p id="panel-texto"></p>
+    <p id="panel-enlaces"></p>
+    <p id="panel-credito"></p>
+    <button id="cerrar">Cerrar</button>
+  </div>
+</section>
+<p id="aviso" hidden>Este navegador no puede dibujar el espacio. Probá con Chrome o Firefox actualizado.</p>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+:root { color-scheme: dark; --cielo: #05060f; --tinta: #f4f1ea; --tenue: #c3c6d8; --velo: rgb(10 12 28 / .62);
+  --arriba: max(14px, env(safe-area-inset-top)); --abajo: max(18px, env(safe-area-inset-bottom)); }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--cielo); color: var(--tinta);
+  font: 600 18px/1.4 "Nunito", ui-rounded, "Google Sans", Roboto, system-ui, sans-serif; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#chispas, #escena, #pista, #letrero { pointer-events: none; }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid #ffd98a; outline-offset: 4px; }
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+#inicio { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vmin;
+  padding: calc(var(--arriba) + 50px) 12px var(--abajo); }
+h1 { margin: 0; font-size: clamp(34px, 10vmin, 68px); line-height: 1.05; font-weight: 800; }
+#mundos { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.4vmin 5vmin; max-width: 640px; }
+#mundos button { width: min(38vw, 23vh, 210px); display: grid; justify-items: center; gap: 6px; font-size: clamp(16px, 4.4vmin, 22px); }
+#mundos img { width: 100%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 0 32px rgb(120 150 255 / .25); animation: flotar 7s ease-in-out infinite alternate; }
+#mundos button:nth-child(even) img { animation-delay: -3.5s; }
+#mundos button:active img { scale: 1.06; }
+@keyframes flotar { from { translate: 0 -4px } to { translate: 0 5px } }
+
+.redondo { position: fixed; top: var(--arriba); width: 58px; height: 58px; border-radius: 50%; background: var(--velo); display: grid; place-items: center; z-index: 3; }
+.redondo svg { width: 32px; height: 32px; }
+#volver { left: 14px; }
+#ver-foto { right: 14px; }
+#adultos { right: 14px; width: 44px; height: 44px; opacity: .6; touch-action: none; }
+.en-escena #adultos { top: calc(var(--arriba) + 72px); right: 21px; }
+#adultos svg { width: 44px; height: 44px; stroke-width: 3; }
+#adultos .aro { opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; rotate: -90deg; transform-origin: center; }
+#adultos.mantiene { opacity: 1; }
+#adultos.mantiene .aro { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 3s linear; }
+#adultos .punto { fill: currentColor; stroke: none; }
+
+#escena { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 14px; padding: 0 14px var(--abajo); }
+#letrero { text-align: center; text-shadow: 0 1px 10px #05060f, 0 0 26px #05060f; transition: opacity .3s; }
+#letrero.cambia { opacity: 0; }
+#palabra { margin: 0; font-size: clamp(30px, 9.4vmin, 60px); line-height: 1.05; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; }
+#frase { margin: 6px 0 0; font-size: clamp(17px, 4.6vmin, 24px); color: var(--tenue); }
+#fila { display: grid; grid-template-columns: repeat(4, 62px); gap: 10px 16px; pointer-events: auto; }
+#fila:empty { display: none; }
+#fila button { width: 62px; height: 62px; border-radius: 50%; overflow: hidden; border: 3px solid transparent; background: #000; }
+#fila button[aria-pressed=true] { border-color: #ffd98a; }
+#fila img { width: 100%; height: 100%; display: block; }
+@media (orientation: landscape) { #fila { grid-template-columns: repeat(8, 52px); gap: 10px; } #fila button { width: 52px; height: 52px; }
+  #mundos { max-width: none; flex-wrap: nowrap; gap: 2.5vw; } #mundos button { width: min(16vw, 46vh, 220px); } #escena { gap: 8px; } }
+
+#pista { position: fixed; left: 50%; top: 50%; width: 84px; margin: 0 0 0 -34px; transition: opacity .8s; }
+#pista svg { width: 100%; fill: rgb(255 255 255 / .92); stroke: #1a1d38; filter: drop-shadow(0 2px 8px #0009); }
+#pista.fuera { opacity: 0; }
+#pista[data-gesto=tocar] svg, #pista[data-gesto=mantener] svg { animation: tocar 2.2s ease-in-out infinite; transform-origin: 45% 10%; }
+#pista[data-gesto=mantener] svg { animation-duration: 4.5s; }
+#pista[data-gesto=arrastrar] svg { animation: arrastrar 2.8s ease-in-out infinite alternate; }
+#pista[data-gesto=girar] svg { animation: girar 5s linear infinite; }
+@keyframes tocar { 0%, 100% { scale: 1.15; translate: 0 12px } 40%, 75% { scale: .92; translate: 0 0 } }
+@keyframes arrastrar { from { translate: -70px 0 } to { translate: 70px 0 } }
+@keyframes girar { from { transform: rotate(0) translateX(80px) rotate(0) } to { transform: rotate(360deg) translateX(80px) rotate(-360deg) } }
+
+#foto { position: fixed; inset: 0; z-index: 5; background: #000; display: grid; place-items: center; animation: aparecer .6s; }
+#foto[hidden] { display: none; }
+#foto img { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0; }
+#foto span { position: absolute; bottom: var(--abajo); padding: 8px 18px; border-radius: 99px; background: var(--velo); font-size: clamp(17px, 4.6vmin, 24px); }
+@keyframes aparecer { from { opacity: 0 } }
+
+#panel { position: fixed; inset: 0; z-index: 6; background: rgb(3 4 12 / .8); display: grid; place-items: center; padding: 16px; user-select: text; -webkit-user-select: text; }
+#panel > div { width: min(560px, 100%); max-height: 100%; overflow: auto; background: #f4f1ea; color: #171a33; border-radius: 20px; padding: 24px; font-weight: 400; }
+#panel h2 { margin: 0; font-size: 28px; line-height: 1.1; }
+#panel a { color: #1b3fb5; font-weight: 700; display: inline-block; padding: 8px 16px 8px 0; }
+#panel-credito { font-size: 14px; color: #4b4f68; }
+#cerrar { background: #171a33; color: #f4f1ea; font-weight: 700; padding: 12px 26px; border-radius: 99px; }
+#aviso { position: fixed; inset: auto 16px 16px; text-align: center; }
+@media (prefers-reduced-motion: reduce) { #mundos img, #pista svg, #foto { animation: none !important; } }
