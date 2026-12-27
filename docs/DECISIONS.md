@@ -14,6 +14,7 @@ Format: reading taken — reason — how to change.
 - **The supernova takes about 9 seconds and never flashes.** — Kid-game rule, although a real one is a burst. — `FIN` and `uniformes()` of `supernova`.
 - **Planets share a similar size on screen; turning speeds keep only the real order and direction.** — Real scale would leave most of them invisible or still. The grown-ups' panel says so. — `PLANETAS`.
 - **Changing planet takes about 2 seconds.** — Faster fades pulsed when the buttons were mashed. — `velo` in `planetas`.
+- **The black hole's view turns at most 1.5 radians per second.** — Turning at once broke the brightness limit in 5 of 30 fixed random runs (worst 2.9%); at 1.5 none did (worst 1.7%), at 3 it came within 0.1 of it. — The `1.5` in `paso` of `agujero`; `tests/run.mjs` checks it.
 
 ## Facts (2026-12-26)
 - Checked on es.wikipedia: Supernova, Galaxia, Vía Láctea, Agujero negro, Secuencia principal, Formación estelar, Anillos de Saturno and the planets' articles. "Sobre todo hielo de agua" for Saturn's rings: NASA, science.nasa.gov/mission/cassini/science/rings.

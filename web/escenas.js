@@ -241,7 +241,7 @@ void main(){ vec2 p = punto(); float ce = cos(uA.y), se = sin(uA.y); vec3 o = 17
     x = y; }
   if (!cae) col += tr*cielo(normalize(v));
   fin(col*.9); }`,
-  iniciar() { Object.assign(this, { az: 0.6, alt: 0.2, metaAlt: 0.2, vaz: 0.02, dedo: null, soles: [null, null, null, null], sig: 0 }); },
+  iniciar() { Object.assign(this, { az: 0.6, metaAz: 0.6, alt: 0.2, metaAlt: 0.2, vaz: 0.02, dedo: null, soles: [null, null, null, null], sig: 0 }); },
   tocar(x, y) {
     this.dedo = [x, y];
     const i = this.soles.findIndex((s) => !s);
@@ -251,11 +251,13 @@ void main(){ vec2 p = punto(); float ce = cos(uA.y), se = sin(uA.y); vec3 o = 17
   },
   mover(x, y) {
     if (!this.dedo) return;
-    this.az += (x - this.dedo[0]) * 1.2; this.metaAlt = limitar(this.metaAlt - (y - this.dedo[1]) * 0.8, 0.07, 0.6); this.dedo = [x, y];
+    this.metaAz += (x - this.dedo[0]) * 1.2; this.metaAlt = limitar(this.metaAlt - (y - this.dedo[1]) * 0.8, 0.07, 0.6); this.dedo = [x, y];
   },
   soltar() { this.dedo = null; },
   paso(dt) {
-    if (!this.dedo) this.az += this.vaz * dt;
+    if (!this.dedo) this.metaAz += this.vaz * dt;
+    // Several stars together on the near side light up much of a phone screen; turning them away at once was a jump in brightness.
+    this.az += limitar(this.metaAz - this.az, -1.5 * dt, 1.5 * dt);
     this.alt += limitar(this.metaAlt - this.alt, -0.14 * dt, 0.14 * dt); // the disc covers much more screen from above; rise slowly
     this.soles.forEach((s, i) => {
       if (!s) return;

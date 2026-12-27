@@ -9,3 +9,6 @@ All notable changes to this project are documented here. The format follows
 ### Added
 - Five worlds to touch: star, supernova, galaxy, planets and black hole, each with its real name and a real photo.
 - Grown-ups' panel with a short explanation and Wikipedia links, behind a 3-second hold.
+
+### Fixed
+- Black hole: a fast swipe turns the view smoothly instead of at once, which made the picture jump in brightness when several stars were together.

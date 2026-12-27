@@ -137,6 +137,15 @@ const parts = {
     let visto = false; for (let i = 0; i < 30; i++) { await pasar(0.5); visto ||= (await estado()) === "traga"; }
     ok(visto, "the words follow the falling star");
     eq(await js("universito.escena().soles.filter(Boolean).length"), 0, "the star falls in");
+    // calma-agujero mashes at random and only sometimes hits this: four stars together, then a fast swipe.
+    const r = await js(BRILLO + `(() => { const e = universito.escena(); e.alt = e.metaAlt = .5; const a = e.az;
+      e.soles = [0, .1, .2, .3].map((d, i) => ({ r: 9 + i * .2, a: a + d, t: 5 }));
+      let antes = brillo().media, peor = 0;
+      e.tocar(-.5, 0); e.mover(.5, 0); e.soltar();
+      for (let i = 0; i < 15; i++) { for (let k = 0; k < 3; k++) universito.paso(1 / 30); const b = brillo().media; peor = Math.max(peor, Math.abs(b - antes) / 2.55); antes = b; }
+      return { peor, giro: e.az - a }; })()`);
+    ok(r.peor < 2.5, `a swipe past four stars changes brightness slowly (${r.peor.toFixed(2)}% in 0.1 s)`);
+    ok(r.giro > 1.1, `and the view still turns with the finger (${r.giro.toFixed(2)})`);
   },
   // Safe to watch: in any world, however a child mashes, the picture's average brightness only drifts. The limit is
   // 1/4 of WCAG's flash threshold (10% of full brightness) between pictures 1/10 s apart.
