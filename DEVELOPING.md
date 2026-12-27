@@ -11,11 +11,7 @@ small state object per world, plus the renderer), `app.js` (screens, touch, butt
 
 ## Home server (rocket)
 
-Not deployed yet. On rocket, with this repo inside its `claude-rc` container:
-
-```
-docker cp claude-rc:/home/node/projects/universito/web/. ~/universito
-docker run -d --name universito --restart unless-stopped -p 8472:80 -v ~/universito:/usr/share/nginx/html:ro nginx:alpine
-```
-
-To update, repeat only the first line. Address: `http://192.168.8.250:8472/` at home, `http://rocket:8472/` over Tailscale.
+Live at `http://rocket:8472/` over Tailscale and `http://192.168.8.250:8472/` at home. The `universito` container on
+rocket serves this repo's `web/` folder read-only, so a saved change is live after a reload: nothing to copy or restart.
+Work on a branch does not hide it: whatever is checked out is what he plays. Moving this folder breaks the page.
+Sessions in `claude-rc` cannot start or stop containers; on rocket itself the page is `docker restart universito`.
