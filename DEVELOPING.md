@@ -9,6 +9,11 @@ small state object per world, plus the renderer), `app.js` (screens, touch, butt
 - Pictures: `./selftest.sh docs/screenshots`.
 - A new world is an entry in `CONCEPTOS` and `TEXTOS` (`datos.js`) and in `ESCENAS` (`escenas.js`).
 
+## Public site
+
+Every push to `main` publishes `web/` at https://marcelloavila.com/universito/ once the self-test passes
+(`.github/workflows/pages.yml`). It needs the repo to be public and Settings > Pages > Source set to GitHub Actions.
+
 ## Home server (rocket)
 
 Live at `http://rocket:8472/` over Tailscale and `http://192.168.8.250:8472/` at home. The `universito` container on

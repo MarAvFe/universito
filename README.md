@@ -2,6 +2,8 @@
 
 **Un juguete para explorar el universo con el dedo, para niños pequeños. No se gana, no se pierde y no hace falta saber leer.**
 
+**Jugá aquí: [marcelloavila.com/universito](https://marcelloavila.com/universito/)**
+
 <p>
 <img src="docs/screenshots/inicio.jpg" alt="Inicio con cinco mundos redondos" height="380">
 <img src="docs/screenshots/estrella-amarilla.jpg" alt="Una estrella amarilla nace en una nebulosa" height="380">

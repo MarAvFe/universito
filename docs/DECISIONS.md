@@ -16,5 +16,8 @@ Format: reading taken — reason — how to change.
 - **Changing planet takes about 2 seconds.** — Faster fades pulsed when the buttons were mashed. — `velo` in `planetas`.
 - **The black hole's view turns at most 1.5 radians per second.** — Turning at once broke the brightness limit in 5 of 30 fixed random runs (worst 2.9%); at 1.5 none did (worst 1.7%), at 3 it came within 0.1 of it. — The `1.5` in `paso` of `agujero`; `tests/run.mjs` checks it.
 
+## Publishing (2026-12-27)
+- **Every push to `main` goes to the public site; rocket shows the working folder.** — Same setup as curious-for-speed, and changes can be tried at home first. — `.github/workflows/pages.yml`.
+
 ## Facts (2026-12-26)
 - Checked on es.wikipedia: Supernova, Galaxia, Vía Láctea, Agujero negro, Secuencia principal, Formación estelar, Anillos de Saturno and the planets' articles. "Sobre todo hielo de agua" for Saturn's rings: NASA, science.nasa.gov/mission/cassini/science/rings.
